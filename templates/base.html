@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}{% if page.url != '/' %} | {{ site.short_name }}{% endif %}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}{{ page.image or '/images/og.png' }}">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "{{ site.name }}",
+  "alternateName": "{{ site.short_name }}",
+  "url": "{{ site.url }}/",
+  "logo": "{{ site.url }}/images/logo.png",
+  "telephone": "{{ site.phone_tel }}",
+  "email": "{{ site.email }}",
+  "areaServed": "Southern New Brunswick",
+  "sameAs": ["{{ site.linkedin }}", "{{ site.facebook }}"],
+  "department": [
+    {% for o in site.offices %}
+    {
+      "@type": "ProfessionalService",
+      "name": "{{ site.short_name }} {{ o.name }}",
+      "telephone": "{{ site.phone_tel }}",
+      "address": {"@type": "PostalAddress", "streetAddress": "{{ o.street }}", "addressLocality": "{{ o.city }}", "addressRegion": "{{ o.province }}", "postalCode": "{{ o.postal }}", "addressCountry": "CA"},
+      "openingHours": ["Mo-Th 08:00-17:00", "Fr 08:00-13:00"]
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="{{ site.name }} home"><img src="/images/logo.png" alt="DMSE" width="172" height="56"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="menu">
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+        {% for n in site.nav_items %}
+          {% if n.children %}
+          <li class="has-sub"><span class="sub-label{% if page.url in n.children|map(attribute='url')|list %} current{% endif %}">{{ n.title }}</span>
+            <ul>
+            {% for c in n.children %}<li><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.title }}</a></li>{% endfor %}
+            </ul>
+          </li>
+          {% else %}
+          <li><a href="{{ n.url }}"{% if page.url.startswith(n.url) %} aria-current="page"{% endif %}>{{ n.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+          <li class="nav-cta"><a class="btn btn-small" href="/quote/">Get a quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img src="/images/logo-white.png" alt="DMSE" width="148" height="48">
+      <p class="muted">{{ site.founded_note }}.</p>
+      <p><a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    {% for o in site.offices %}
+    <div>
+      <h2 class="footer-h">{{ o.name }} office</h2>
+      <p>{{ o.street }}<br>{{ o.city }}, {{ o.province }}&nbsp;&nbsp;{{ o.postal }}</p>
+    </div>
+    {% endfor %}
+    <div>
+      <h2 class="footer-h">Hours</h2>
+      <p>{% for h in site.hours %}{{ h[0] }}: {{ h[1] }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+      <p class="social"><a href="{{ site.linkedin }}">LinkedIn</a> · <a href="{{ site.facebook }}">Facebook</a></p>
+    </div>
+  </div>
+  <div class="wrap legal">© {{ site.year }} {{ site.name }}</div>
+</footer>
+<script>
+(function(){var b=document.querySelector(".menu-toggle"),h=document.querySelector(".site-header");
+b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();
+</script>
+</body>
+</html>

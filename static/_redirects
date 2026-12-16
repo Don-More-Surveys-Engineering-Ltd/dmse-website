@@ -1,0 +1,18 @@
+# Old Squarespace addresses -> new ones (301 = permanent, keeps search ranking)
+/home                          /                                          301
+/about                         /about-us/                                 301
+/services-1                    /surveying/                                301
+/contact-form                  /contact/                                  301
+/land-development-1            /planning/                                 301
+/land-development-1-1          /geomatics/                                301
+/new-brunswick-land-surveyor   /careers/new-brunswick-land-surveyor/      301
+/senior-civil-engineer         /careers/senior-civil-engineer/            301
+/senior-professional-engineer  /careers/senior-civil-engineer/            301
+/survey-crew-chief             /careers/survey-crew-chief/                301
+/cadtechnician                 /careers/                                  301
+/civil-engineer                /careers/                                  301
+/lead-geotechnical-engineer    /careers/                                  301
+/environmental-scientist       /careers/                                  301
+/project-coordinator           /careers/                                  301
+/lead-construction-surveyor    /careers/                                  301
+/graduate-civil-engineer       /careers/                                  301

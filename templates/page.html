@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_hero.html" %}
+<div class="wrap prose-wrap">
+  {% if page.back %}<p class="back"><a href="{{ page.back[1] }}">← {{ page.back[0] }}</a></p>{% endif %}
+  <div class="prose">
+    {{ page.body|safe }}
+  </div>
+</div>
+{% block after %}{% endblock %}
+{% if not page.no_cta %}{% include "_cta.html" %}{% endif %}
+{% endblock %}

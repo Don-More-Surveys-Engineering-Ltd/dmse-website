@@ -1,0 +1,15 @@
+{% extends "page.html" %}
+{% block after %}
+<section class="wrap jobs">
+  <h2 class="section-h">Current positions</h2>
+  {% if page.jobs %}
+  <ul class="job-list">
+  {% for j in page.jobs %}
+    <li><a href="{{ j.url }}"><span class="job-title">{{ j.title }}</span>{% if j.summary %}<span class="job-meta">{{ j.summary }}</span>{% endif %}</a></li>
+  {% endfor %}
+  </ul>
+  {% else %}
+  <p>No positions are open right now. We're always glad to hear from good people: send your resume to <a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

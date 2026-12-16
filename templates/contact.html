@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_hero.html" %}
+<section class="wrap contact-grid">
+  <div class="contact-card">
+    <h2>Call or email</h2>
+    <p class="big"><a href="tel:{{ site.phone_tel }}">{{ site.phone }}</a></p>
+    <p class="big"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p>One number reaches both offices.</p>
+    <p><a class="btn" href="/quote/">Request a quote</a></p>
+  </div>
+  {% for o in site.offices %}
+  <div class="contact-card">
+    <h2>{{ o.name }} office</h2>
+    <p>{{ o.street }}<br>{{ o.city }}, {{ o.province }}&nbsp;&nbsp;{{ o.postal }}</p>
+    <p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query={{ (o.street ~ ', ' ~ o.city ~ ', ' ~ o.province ~ ' ' ~ o.postal)|urlencode }}">Directions →</a></p>
+    <h3>Hours</h3>
+    <p>{% for h in site.hours %}{{ h[0] }}: {{ h[1] }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+  </div>
+  {% endfor %}
+</section>
+<div class="wrap prose-wrap"><div class="prose">{{ page.body|safe }}</div></div>
+{% endblock %}

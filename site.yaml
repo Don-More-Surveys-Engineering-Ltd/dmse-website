@@ -1,0 +1,45 @@
+# Site-wide details used on every page (header, footer, contact, search data).
+# Change a phone number or hours here once and rebuild.
+
+name: Don-More Surveys & Engineering Ltd.
+short_name: DMSE
+url: https://www.dmse.ca
+phone: (506) 433-4427
+phone_tel: "+15064334427"
+email: info@dmse.ca
+careers_email: careers@dmse.ca
+founded_note: Over 50 years of legal surveying in southern New Brunswick
+linkedin: https://ca.linkedin.com/company/don-more-surveys-&-engineering-ltd.
+facebook: https://www.facebook.com/DonMoreSurveys
+
+offices:
+  - name: Sussex
+    street: 4-60 Maple Avenue
+    city: Sussex
+    province: NB
+    postal: E4E 2N5
+  - name: Saint John
+    street: 520 Somerset Street
+    city: Saint John
+    province: NB
+    postal: E2K 2Y7
+
+hours:
+  - [Monday – Thursday, 8 AM – 5 PM]
+  - [Friday, 8 AM – 1 PM]
+  - [Saturday & Sunday, Closed]
+
+# Top menu. "children" makes a drop-down.
+nav:
+  - title: Services
+    children:
+      - [Surveying, /surveying/]
+      - [Engineering, /engineering/]
+      - [Geomatics, /geomatics/]
+      - [Planning, /planning/]
+      - [Land Development, /land-development/]
+      - [Municipal Support, /municipal-support/]
+      - [Wildfire Resiliency, /wildfire-resiliency/]
+  - [Careers, /careers/]
+  - [About, /about-us/]
+  - [Contact, /contact/]

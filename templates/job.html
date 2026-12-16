@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_hero.html" %}
+<div class="wrap prose-wrap">
+  <p class="back"><a href="/careers/">← All positions</a></p>
+  <div class="prose">
+    <p>DMSE provides surveying and engineering services across southern New Brunswick, with offices in Sussex and Saint John. Our work covers land development, civil engineering design, geomatics, cadastral surveys, construction support and planning, and we invest in current technology and methods.</p>
+    {{ page.body|safe }}
+    <h2>How to apply</h2>
+    <p>Send your resume and cover letter to <a href="mailto:{{ site.careers_email }}?subject={{ (page.title ~ ' Application')|urlencode }}">{{ site.careers_email }}</a> with the subject line “{{ page.title }} Application”.</p>
+    <p><a class="btn" href="mailto:{{ site.careers_email }}?subject={{ (page.title ~ ' Application')|urlencode }}">Apply by email</a></p>
+  </div>
+</div>
+{% endblock %}

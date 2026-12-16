@@ -1,0 +1,21 @@
+# Netlify deploy settings for www.dmse.ca
+# Netlify runs build.py and publishes public/.
+[build]
+  command = "pip install -r requirements.txt && python build.py"
+  publish = "public"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+
+[[redirects]]
+  from = "https://dmse.ca/*"
+  to = "https://www.dmse.ca/:splat"
+  status = 301
+  force = true

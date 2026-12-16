@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_hero.html" %}
+
+<section class="wrap intro">
+  <div class="prose">{{ page.body|safe }}</div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <h2 class="section-h">Our services</h2>
+    <ul class="cards">
+    {% for s in page.services %}
+      <li class="card">
+        <a href="{{ s.url }}">
+          <span class="card-img"{% if s.image %} style="background-image:url('{{ s.image }}')"{% endif %}></span>
+          <span class="card-body">
+            <span class="card-title">{{ s.title }}</span>
+            <span class="card-text">{{ s.text }}</span>
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="wrap split">
+  <div>
+    <h2 class="section-h">The records go back a long way</h2>
+    <p>{{ page.records_text }}</p>
+    <p><a class="text-link" href="/about-us/">About DMSE →</a></p>
+  </div>
+  <div>
+    <h2 class="section-h">Careers at DMSE</h2>
+    <p>{{ page.careers_text }}</p>
+    <p><a class="text-link" href="/careers/">See open positions →</a></p>
+  </div>
+</section>
+
+{% include "_cta.html" %}
+{% endblock %}
