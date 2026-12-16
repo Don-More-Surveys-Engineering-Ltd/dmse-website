@@ -12,6 +12,7 @@ description, image...); the rest is the page text in Markdown.
 from __future__ import annotations
 
 import datetime as dt
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -53,6 +54,10 @@ def build() -> None:
     site = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
     site["nav_items"] = nav_items(site)
     site["year"] = dt.date.today().year
+    # On Netlify, URL is the site's main address. Until www.dmse.ca is connected it's
+    # dmse-website.netlify.app: keep that copy out of search results so it doesn't
+    # compete with the real site.
+    site["preview"] = os.environ.get("URL", "").endswith(".netlify.app")
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
 
@@ -77,7 +82,8 @@ def build() -> None:
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{site['url']}{p['url']}</loc><lastmod>{today}</lastmod></url>\n" for p in urls)
         + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site['url']}/sitemap.xml\n", encoding="utf-8")
+    robots = "User-agent: *\nDisallow: /\n" if site["preview"] else f"User-agent: *\nAllow: /\n\nSitemap: {site['url']}/sitemap.xml\n"
+    (OUT / "robots.txt").write_text(robots, encoding="utf-8")
     print(f"Built {len(pages)} pages into {OUT}")
 
 

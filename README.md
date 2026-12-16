@@ -69,8 +69,9 @@ The form uses Netlify Forms for now, the same as Clearfield Septic: Netlify emai
    - Save a copy of all records first.
    - Leave everything else exactly as it is: the MX records (Google), SPF, and the Google, Microsoft and 1Password verification TXT records. Email isn't affected.
    - When cancelling Squarespace, cancel the website plan only, not the domain. If the domain lapses, email stops.
-5. In Google Search Console, submit `https://www.dmse.ca/sitemap.xml`.
-6. Cancel Squarespace only once the new site has run well for a few weeks.
+5. After www.dmse.ca is the primary domain in Netlify, trigger one more build (push any change). The preview build adds "noindex" and blocks crawlers while Netlify's address ends in .netlify.app. Check that https://www.dmse.ca/robots.txt says `Allow: /`.
+6. In Google Search Console, submit `https://www.dmse.ca/sitemap.xml`.
+7. Cancel Squarespace only once the new site has run well for a few weeks.
 
 ## Where the photos came from
 

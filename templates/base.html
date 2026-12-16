@@ -6,7 +6,7 @@
 <title>{{ page.title }}{% if page.url != '/' %} | {{ site.short_name }}{% endif %}</title>
 <meta name="description" content="{{ page.description }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if page.noindex or site.preview %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ page.title }}">
