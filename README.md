@@ -61,7 +61,7 @@ The form uses Netlify Forms for now, the same as Clearfield Septic: Netlify emai
 
 ## Going live (not done yet)
 
-1. Put this folder in a GitHub repository and connect it to Netlify. Netlify runs the build itself whenever a change is pushed.
+1. Done 2026-12-16. The repository is public: github.com/Don-More-Surveys-Engineering-Ltd/dmse-website. It has to be public, because Netlify's free plan won't build private repositories owned by an organization. Netlify project `dmse-website` is in Andrew's Netlify team, and each push to `main` rebuilds it. The preview, https://dmse-website.netlify.app, is set to Private (only Netlify team members can see it) until launch.
 2. Check the Netlify preview address page by page against the live site.
 3. Under Forms, add an email notification for `quote` and send a test request.
 4. Move DNS: point `dmse.ca` and `www.dmse.ca` at Netlify.
